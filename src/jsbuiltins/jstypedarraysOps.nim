@@ -13,8 +13,9 @@ proc toUint8Array*(s: cstring): TypedArray[uint8, ArrayBuffer] =
   ## NOTE: returns utf-8 bytes
   newTextEncoder().encode(s)
 
+type SomeInt8TypedArray = TypedArray[int8, auto] | TypedArray[uint8, auto]
 # XXX: this relies on assumption: Nim's string is represented as Array[number]
-proc toNimString*(s: TypedArray[uint8|int8, auto]|Buffer): string {.
+proc toNimString*(arr: SomeInt8TypedArray|Buffer): string {.
   importjs: "Array.from(#)".}
 
 # NOTE: jsffi.toJs(string) is specially overloaded,
