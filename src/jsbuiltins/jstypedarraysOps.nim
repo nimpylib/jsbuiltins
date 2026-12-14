@@ -1,13 +1,17 @@
 
 
 import ./jstypedarrays
-import ./[jsarraybuffer, jsbuffer]
+import ./[jsarraybuffer, jsbuffer, jsencodings]
 export jstypedarrays
 # XXX: this relies on assumption: Nim openArray[char] is represeted as
 #  UTF-8 Array[number] or Uint8[Clamped]Array/Int8Array in js.
 # tho it's correct currently, no gurantee from official.
 proc toUint8Array*(s: openArray[char]): TypedArray[uint8, ArrayBuffer] {.
   importjs: "Uint8Array.from(#)".}
+
+proc toUint8Array*(s: cstring): TypedArray[uint8, ArrayBuffer] =
+  ## NOTE: returns utf-8 bytes
+  newTextEncoder().encode(s)
 
 # XXX: this relies on assumption: Nim's string is represented as Array[number]
 proc toNimString*(s: TypedArray[uint8|int8, auto]|Buffer): string {.

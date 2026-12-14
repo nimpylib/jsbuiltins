@@ -11,7 +11,9 @@ const
   uniHelloNums = [
     uint8 228, 189, 160, 229, 165, 189]
 test "unicode toUint8Array":
-  check uniHello.toUint8Array == newUint8Array uniHelloNums
+  let u8 = newUint8Array uniHelloNums
+  check uniHello.toUint8Array == u8
+  check cstring(uniHello).toUint8Array == u8
 
 suite "toNimString":
   test "var":
