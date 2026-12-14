@@ -10,10 +10,18 @@ const
   uniHello = "你好"
   uniHelloNums = [
     uint8 228, 189, 160, 229, 165, 189]
+let uniU8 = newUint8Array uniHelloNums
 test "unicode toUint8Array":
-  let u8 = newUint8Array uniHelloNums
-  check uniHello.toUint8Array == u8
-  check cstring(uniHello).toUint8Array == u8
+  let u8 = uniHello.toUint8Array
+  check u8 == uniU8
+  check u8.toNimString == uniHello
+  check cstring(uniHello).toUint8Array == uniU8
+
+test "add array to string":
+  var s = "a"
+  s.add uniU8
+  check s[0] == 'a'
+  check s[1..^1] == uniHello
 
 suite "toNimString":
   test "var":
