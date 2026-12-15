@@ -42,10 +42,12 @@ when defined(js):
     import std/sets
     import std/macros
     from std/strutils import format
+    var imported{.compileTime.}: HashSet[string]
     var imports{.compileTime.}: HashSet[string]
     proc exprImportNode*(s: string): string =
       result = s
-      imports.incl s
+      if s not_in imported:
+        imports.incl s
     when defined(karax) or defined(jsAlert):
       template collectImportNode* = discard
     else:
@@ -56,6 +58,7 @@ when defined(js):
           res.add "import * as $1 from 'node:$1'\n".format modu
         result = quote do:
           {.emit: `res`.}
+        imported.incl imports
         imports.clear()
 
   template mapPureJs(exp): untyped{.dirty.} =
