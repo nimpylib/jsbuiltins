@@ -8,5 +8,6 @@ when defined(js):
     let inDeno* = false
   else:
     let inDeno* = not notDeno
-
+else:
+  let inDeno* = false  ## In js backend, it's checked in runtime
 
